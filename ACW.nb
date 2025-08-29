@@ -1,0 +1,43 @@
+Notebook[{Cell[
+"\<datosEntrada = {{0., 0.}, {0., 1.}, {1., 0.}, {1., 1.}};
+
+objetivoAND = {0., 0., 0., 1.};
+modeloAND = NetTrain[
+   NetChain[{LinearLayer[1], LogisticSigmoid}],
+   Thread[datosEntrada -> objetivoAND]
+];
+resultadosAND = Table[
+   {datosEntrada[[k]], objetivoAND[[k]], Round[modeloAND[datosEntrada[[k]]]]},
+   {k, Length[datosEntrada]}
+];
+
+objetivoOR = {0., 1., 1., 1.};
+modeloOR = NetTrain[
+   NetChain[{LinearLayer[1], LogisticSigmoid}],
+   Thread[datosEntrada -> objetivoOR]
+];
+resultadosOR = Table[
+   {datosEntrada[[k]], objetivoOR[[k]], Round[modeloOR[datosEntrada[[k]]]]},
+   {k, Length[datosEntrada]}
+];
+
+objetivoXOR = {0., 1., 1., 0.};
+modeloXOR = NetTrain[
+   NetChain[{LinearLayer[2], LogisticSigmoid, LinearLayer[1], LogisticSigmoid}],
+   Thread[datosEntrada -> objetivoXOR]
+];
+resultadosXOR = Table[
+   {datosEntrada[[k]], objetivoXOR[[k]], Round[modeloXOR[datosEntrada[[k]]]]},
+   {k, Length[datosEntrada]}
+];
+
+{
+  \"AND\" -> TableForm[resultadosAND, TableHeadings -> {None, {\"x1, x2\", \"Esperado\", \"Predicho\"}}],
+  \"OR\" -> TableForm[resultadosOR, TableHeadings -> {None, {\"x1, x2\", \"Esperado\", \"Predicho\"}}],
+  \"XOR\" -> TableForm[resultadosXOR, TableHeadings -> {None, {\"x1, x2\", \"Esperado\", \"Predicho\"}}]
+}
+\>",
+"NaturalLanguageInput",ExpressionUUID -> "ebf27c34-d863-4aee-ad31-c39a62b79c0d"],Cell[
+
+"\<\>","NaturalLanguageInput",ExpressionUUID -> "cddfdf2f-eefe-40f1-a034-47e98e286883"]},
+StyleDefinitions -> "WolframAlphaNotebook.nb",FrontEndVersion -> "14.3 for Wolfram Cloud 1.73 (July 23, 2025)"]
